@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <img src="{{ url_for('static', filename='assets/logo.jpg') }}">
+    <div class="top-right">
+        <button class="help-btn" onclick="openHelp()">?</button>
+        <a href="#" class="logout" onclick="logout()">Logout</a>
+    </div>
+
+    <div class="container">
+        <div class="header-row">
+            <h2>Invoices</h2>
+
+            <a href="{{ url_for('create_invoice') }}">
+                <button class="blue-btn">Create +</button>
+            </a>
+        </div>
+
+        {% if invoices %}
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Address</th>
+                    <th>Amount</th>
+                </tr>
+                {% for invoice in invoices %}
+                <tr onclick= location.href="{{ url_for('invoice_view', invoice_id=invoice.id) }}" style="cursor: pointer;">
+                    <td>{{ invoice.name }}</td>
+                    <td>{{ invoice.address }}</td>
+                    <td>${{ invoice.total }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <p>No invoices yet.</p>
+        {% endif %}
+    </div>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeHelp()">&times;</span>
+            <h3>Help</h3>
+            <p>
+                This is your dashboard.<br><br>
+                - View all invoices here.<br>
+                - Click "Create New Invoice" to add one.<br>
+                - Click Logout to exit.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function openHelp() {
+            document.getElementById("helpModal").style.display = "block";
+        }
+
+        function closeHelp() {
+            document.getElementById("helpModal").style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            let modal = document.getElementById("helpModal");
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // --- Logout ---
+        function logout() {
+            localStorage.removeItem("token");
+            window.location.href = "/";
+        }
+
+        // --- Redirect if no token ---
+        const token = localStorage.getItem("token");  // <-- define token
+        if (!token) {
+            window.location.href = "/";
+        } else {
+            fetch("http://localhost:5001/check_token", {
+                headers: { "Authorization": "Bearer " + token }
+            }).then(res => {
+                if (!res.ok) {
+                    localStorage.removeItem("token");
+                    window.location.href = "/";
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

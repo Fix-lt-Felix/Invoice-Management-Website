@@ -1,0 +1,157 @@
+/* General Body */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+}
+
+/* Logo */
+.logo {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    width: 120px;
+}
+
+/* Top-right container (Logout + Help) */
+.top-right {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px; /* space between Logout and Help */
+}
+
+/* Logout link */
+.logout {
+    text-decoration: none;
+    font-size: 14px;
+    color: #333;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: #f8f9fa;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.logout:hover {
+    background: #e2e6ea;
+}
+
+/* Help Button */
+.help-btn {
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Container */
+.container {
+    width: 600px;
+    margin: 100px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Header row (Invoices + Create New Invoice button) */
+.header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+/* Default full-width button (forms) */
+button {
+    padding: 10px;
+    width: 100%;
+    background: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #0056b3;
+}
+
+/* Inline button (header button override) */
+.inline-btn {
+    width: auto;
+    padding: 8px 16px;
+}
+
+/* Table */
+table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 8px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+/* Modal background */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Modal content */
+.modal-content {
+    background: white;
+    margin: 15% auto;
+    padding: 20px;
+    width: 400px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Close button */
+.close {
+    float: right;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Error message */
+.error {
+    color: red;
+}
+
+footer {
+    /* Ensures the footer spans the full width of the page */
+    width: 100%; 
+    /* Centers the text horizontally within the footer */
+    text-align: center; 
+    /* Optional: Add some padding for better spacing */
+    padding: 10px 0; 
+    /* Optional: Style the text */
+    font-size: 0.8em;
+    color: #666;
+}

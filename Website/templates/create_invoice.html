@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create New Invoice</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <img src="{{ url_for('static', filename='assets/logo.jpg') }}">
+    <div class="top-right">
+        <button class="help-btn" onclick="openHelp()">?</button>
+        <a href="#" class="logout" onclick="logout()">Logout</a>
+    </div>
+
+    <div class="container">
+        <h2>Create Invoice</h2>
+
+        <form method="POST">
+            <input type="text" name="name" placeholder="client Name" required>
+            <input type="text" step="0.01" name="address" placeholder="job address" required>
+            <input type="text" step="0.01" name="email" placeholder="client's email" required>
+            <br>
+            <input type="text" step="0.01" name="description" placeholder="description" required>
+            <input type="number" step="0.01" name="total" placeholder="price" required>
+            <button type="submit">Create</button>
+        </form>
+
+        <br>
+        <button href="{{ url_for('dashboard') }}" class="cancel-btn" onclick="openCancel()">Cancel</button>
+    </div>
+
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeHelp()">&times;</span>
+            <h3>Need Help?</h3>
+            <p>
+                Fill in the fields below with the client's information. Enter the itimzed bill in the 'description' field followed by the total cost in the 'price' field.<br><br>
+                - Click "Create" to save the invoice and return to the dashboard. <br><br>
+                - Clicking "Cancel" will void the creation and return to dashboard.
+            </p>
+        </div>
+    </div>
+
+<!-- Cancel Modal -->
+<div id="cancelModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeCancel()">&times;</span>
+        <h3>Are you sure?</h3>
+        <p>
+            Clicking "Yes" will return you to the dashboard and ALL data will be lost.
+        </p>
+
+        <div class="modal-buttons">
+            <button onclick="confirmCancel()" class="yes-btn">Yes</button>
+            <button onclick="closeCancel()" class="no-btn">No</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openHelp() {
+        document.getElementById("helpModal").style.display = "block";
+    }
+
+    function closeHelp() {
+        document.getElementById("helpModal").style.display = "none";
+    }
+
+    function openCancel() {
+        document.getElementById("cancelModal").style.display = "block";
+    }
+
+    function closeCancel() {
+        document.getElementById("cancelModal").style.display = "none";
+    }
+
+    function confirmCancel() {
+        window.location.href = "{{ url_for('dashboard') }}";
+    }
+
+    // Close modal if user clicks outside of it
+    window.onclick = function(event) {
+        let helpModal = document.getElementById("helpModal");
+        let cancelModal = document.getElementById("cancelModal");
+
+        if (event.target == helpModal) {
+            helpModal.style.display = "none";
+        }
+
+        if (event.target == cancelModal) {
+            cancelModal.style.display = "none";
+        }
+    }
+
+    // --- Logout ---
+    function logout() {
+        localStorage.removeItem("token");
+        window.location.href = "/";
+    }
+
+    // --- Redirect if no token ---
+    const token = localStorage.getItem("token");  // <-- define token
+    if (!token) {
+        window.location.href = "/";
+    } else {
+        fetch("http://localhost:5001/check_token", {
+            headers: { "Authorization": "Bearer " + token }
+        }).then(res => {
+            if (!res.ok) {
+                localStorage.removeItem("token");
+                window.location.href = "/";
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
