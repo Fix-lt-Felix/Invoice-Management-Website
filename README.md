@@ -149,7 +149,3 @@ Each service folder also has its own README with request/response examples where
 - Verify tokens in every service and add token expiry
 - Line items, invoice status (draft / sent / paid), and multi-currency support
 - Docker Compose setup to start all services together
-
-## License
-
-No license specified yet. Add one (for example MIT) to clarify how others may use this project.
